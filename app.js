@@ -2036,7 +2036,239 @@ if ($("startLearning")) {
 // ==========================================
 // DISPLAY SELECTED CAREER ROADMAP
 // ==========================================
+// ==========================================
+// CAREER BUILDER DATA
+// ==========================================
 
+const careers = [
+    {
+
+        title: "Frontend Developer",
+        duration: "6–8 months",
+        skills: ["HTML", "CSS", "JavaScript", "React"],
+        steps: [
+            "Learn HTML fundamentals",
+            "Learn CSS and responsive design",
+            "Master JavaScript",
+            "Learn React",
+            "Build portfolio projects"
+        ]
+    },
+    {
+        title: "Backend Developer",
+        duration: "8–10 months",
+        skills: ["Python", "Java", "SQL", "APIs"],
+        steps: [
+            "Learn Python or Java",
+            "Study databases and SQL",
+            "Learn backend frameworks",
+            "Understand APIs",
+            "Build backend projects"
+        ]
+    },
+    {
+        title: "Full Stack Developer",
+        duration: "10–12 months",
+        skills: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
+        steps: [
+            "Learn HTML and CSS",
+            "Master JavaScript",
+            "Learn React",
+            "Learn Node.js",
+            "Build full-stack projects"
+        ]
+    },
+    {
+        title: "AI Engineer",
+        duration: "10–12 months",
+        skills: ["Python", "Mathematics", "Machine Learning", "AI"],
+        steps: [
+            "Learn Python",
+            "Study mathematics and statistics",
+            "Learn machine learning",
+            "Explore deep learning",
+            "Build AI projects"
+        ]
+    },
+    {
+        title: "Data Analyst",
+        duration: "6–8 months",
+        skills: ["Excel", "SQL", "Python", "Power BI"],
+        steps: [
+            "Learn Excel",
+            "Master SQL",
+            "Learn Python for data analysis",
+            "Explore Power BI",
+            "Build data analysis projects"
+        ]
+    },
+    {
+        title: "Cybersecurity Analyst",
+        duration: "8–12 months",
+        skills: ["Networking", "Linux", "Security Fundamentals"],
+        steps: [
+            "Learn computer networking",
+            "Study Linux fundamentals",
+            "Understand cybersecurity concepts",
+            "Learn defensive security tools",
+            "Complete practice projects"
+        ]
+    }
+        ,
+    {
+        title: "Software Engineer",
+        duration: "8–12 months",
+        skills: ["Python", "Java", "DSA", "SQL", "Git"],
+        steps: [
+            "Learn programming fundamentals",
+            "Master data structures and algorithms",
+            "Learn object-oriented programming",
+            "Study databases and SQL",
+            "Build software projects",
+            "Practise coding interviews"
+        ]
+    },
+    {
+        title: "Android Developer",
+        duration: "8–12 months",
+        skills: ["Kotlin", "Android Studio", "Java", "APIs"],
+        steps: [
+            "Learn Kotlin fundamentals",
+            "Understand Android Studio",
+            "Learn Android UI development",
+            "Study APIs and databases",
+            "Build Android applications"
+        ]
+    },
+    {
+        title: "Cloud Engineer",
+        duration: "8–12 months",
+        skills: ["Linux", "Networking", "AWS", "Azure"],
+        steps: [
+            "Learn computer networking",
+            "Study Linux fundamentals",
+            "Understand cloud computing",
+            "Practise with cloud platforms",
+            "Build cloud projects"
+        ]
+    },
+    {
+        title: "DevOps Engineer",
+        duration: "8–12 months",
+        skills: ["Linux", "Git", "Docker", "CI/CD", "Cloud"],
+        steps: [
+            "Learn Linux and networking",
+            "Master Git and GitHub",
+            "Learn scripting",
+            "Understand Docker",
+            "Study CI/CD pipelines",
+            "Build deployment projects"
+        ]
+    },
+    {
+        title: "Machine Learning Engineer",
+        duration: "10–14 months",
+        skills: ["Python", "Statistics", "Machine Learning", "SQL"],
+        steps: [
+            "Learn Python",
+            "Study mathematics and statistics",
+            "Learn data analysis",
+            "Study machine learning algorithms",
+            "Build ML projects"
+        ]
+    },
+    {
+        title: "Data Scientist",
+        duration: "10–12 months",
+        skills: ["Python", "Statistics", "SQL", "Machine Learning"],
+        steps: [
+            "Learn Python",
+            "Study statistics",
+            "Master SQL",
+            "Learn data visualisation",
+            "Study machine learning",
+            "Build data science projects"
+        ]
+    },
+    {
+        title: "Data Engineer",
+        duration: "8–12 months",
+        skills: ["Python", "SQL", "Databases", "Cloud"],
+        steps: [
+            "Learn Python",
+            "Master SQL",
+            "Understand databases",
+            "Study data pipelines",
+            "Learn cloud data services",
+            "Build data engineering projects"
+        ]
+    },
+    {
+        title: "QA Automation Engineer",
+        duration: "6–9 months",
+        skills: ["Python", "Java", "Testing", "Selenium"],
+        steps: [
+            "Learn programming fundamentals",
+            "Understand software testing",
+            "Study test case design",
+            "Learn automation testing",
+            "Practise Selenium",
+            "Build testing projects"
+        ]
+    },
+    {
+        title: "UI/UX Designer",
+        duration: "6–9 months",
+        skills: ["Figma", "UI Design", "UX Research", "Prototyping"],
+        steps: [
+            "Learn design fundamentals",
+            "Study user experience",
+            "Learn Figma",
+            "Create wireframes",
+            "Design prototypes",
+            "Build a design portfolio"
+        ]
+    },
+    {
+        title: "Business Analyst",
+        duration: "6–9 months",
+        skills: ["Excel", "SQL", "Power BI", "Communication"],
+        steps: [
+            "Learn business fundamentals",
+            "Master Excel",
+            "Learn SQL",
+            "Study data analysis",
+            "Practise Power BI",
+            "Build business analysis projects"
+        ]
+    },
+    {
+        title: "Product Manager",
+        duration: "9–12 months",
+        skills: ["Product Strategy", "Communication", "Analytics", "Planning"],
+        steps: [
+            "Understand product management",
+            "Learn user research",
+            "Study product planning",
+            "Understand project management",
+            "Learn product analytics",
+            "Create a sample product plan"
+        ]
+    },
+    {
+        title: "IT Support Engineer",
+        duration: "4–8 months",
+        skills: ["Computer Hardware", "Networking", "Windows", "Linux"],
+        steps: [
+            "Learn computer fundamentals",
+            "Understand operating systems",
+            "Study networking basics",
+            "Learn troubleshooting",
+            "Practise technical support scenarios",
+            "Build a troubleshooting portfolio"
+        ]
+    }
+];
 function renderCareers() {
 
     const careerSelect = $("careerSelect");
@@ -2113,7 +2345,6 @@ function renderCareers() {
 }
 
 // Initialize career selector
-renderCareers();
 // ==========================================
 // PART 10 - CONTACT FORM
 // ==========================================
@@ -2547,9 +2778,15 @@ function showSSTResult() {
     area.appendChild(message);
     area.appendChild(restart);
 }
+// CONNECT SST START BUTTON
+document.addEventListener("DOMContentLoaded", function () {
 
+    const startBrainButton = document.getElementById("startBrain");
 
-// Connect SST start button
-if ($("startBrain")) {
-    $("startBrain").addEventListener("click", startSST);
-}
+    if (startBrainButton) {
+        startBrainButton.addEventListener("click", function () {
+            startSST();
+        });
+    }
+
+});
