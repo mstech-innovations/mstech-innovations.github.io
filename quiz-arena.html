@@ -1,0 +1,307 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS TECH | Quiz Arena</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:22px;font-family:Arial,sans-serif;background:#080d0b;color:white}
+header{text-align:center;margin:20px 0 30px}
+header h1{color:#39ff88;font-size:34px}
+.container{max-width:850px;margin:auto}
+.card{background:#121b16;border:1px solid #294333;border-radius:12px;padding:22px;margin-bottom:20px}
+h2,h3{color:#39ff88}
+label{display:block;margin:14px 0 7px}
+select{width:100%;padding:12px;background:#09110c;color:white;border:1px solid #34513e;border-radius:7px}
+button{padding:12px 18px;margin:8px 5px 0 0;border:0;border-radius:7px;background:#39ff88;color:#07120b;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.option{display:block;width:100%;text-align:left;background:#203329;color:white;margin:10px 0;padding:14px;border:1px solid #34513e}
+.option.selected{border:2px solid #39ff88}
+.option.correct{background:#145d35}
+.option.wrong{background:#702929}
+.small{color:#aaa}
+#quizArea,#resultArea{display:none}
+#explanation{padding:12px;background:#0b140e;border-left:4px solid #39ff88;margin-top:15px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MS TECH — QUIZ ARENA</h1>
+<p>Challenge Your Knowledge. Improve Your Thinking.</p>
+</header>
+
+<main class="container">
+
+<section class="card" id="setup">
+<h2>🎯 Start Your Quiz</h2>
+
+<label>Choose Category</label>
+<select id="category">
+<option>Sports</option>
+<option>Movies & Music</option>
+<option>Science</option>
+<option>Technology & AI</option>
+<option>Nature & Environment</option>
+<option>Space</option>
+<option>History</option>
+<option>Indian Polity</option>
+<option>General Knowledge</option>
+<option>Computer Science & Education</option>
+</select>
+
+<label>Choose Difficulty</label>
+<select id="difficulty">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<p class="small">Each quiz contains 10 questions.</p>
+<button onclick="startQuiz()">Start Quiz</button>
+</section>
+
+<section class="card" id="quizArea">
+<p id="progress" class="small"></p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="explanation" hidden></div>
+<button id="submit" onclick="checkAnswer()">Check Answer</button>
+<button id="next" onclick="nextQuestion()" hidden>Next Question →</button>
+</section>
+
+<section class="card" id="resultArea">
+<h2>🏆 Quiz Completed!</h2>
+<h3 id="score"></h3>
+<p id="message"></p>
+<button onclick="restartQuiz()">Try Another Quiz</button>
+</section>
+
+</main>
+
+<script>
+const bank = {
+"Sports": [
+["Which sport uses a shuttlecock?","Badminton","Tennis","Hockey","Cricket",0,"Badminton is played using a shuttlecock."],
+["How many players are on a football team on the field?","9","10","11","12",2,"A football team has 11 players on the field."],
+["Which country hosts Wimbledon?","India","Australia","England","France",2,"Wimbledon is held in England."],
+["How many rings are on the Olympic symbol?","4","5","6","7",1,"The Olympic symbol has five rings."],
+["Which sport uses a bat and wickets?","Cricket","Basketball","Swimming","Golf",0,"Cricket uses a bat, ball and wickets."],
+["What is a score of zero called in tennis?","Nil","Love","Duck","Blank",1,"In tennis, zero is called love."],
+["How many players are on a basketball team on court?","4","5","6","7",1,"Each basketball team has five players on court."],
+["Which sport is associated with the Tour de France?","Running","Cycling","Swimming","Skiing",1,"The Tour de France is a cycling race."],
+["Which chess piece moves in an L shape?","Bishop","Rook","Knight","Queen",2,"The knight moves in an L shape."],
+["Which sport uses a pommel horse?","Gymnastics","Boxing","Tennis","Archery",0,"The pommel horse is an artistic gymnastics apparatus."]
+],
+"Movies & Music": [
+["Which instrument has black and white keys?","Flute","Piano","Drum","Trumpet",1,"A piano has black and white keys."],
+["Which award is associated with films?","Oscar","Nobel","Pulitzer","Booker",0,"The Academy Award is commonly called an Oscar."],
+["Which instrument has six strings commonly?","Violin","Guitar","Flute","Drum",1,"A standard guitar commonly has six strings."],
+["What is a film's written story called?","Script","Canvas","Scoreboard","Chapter",0,"A film script contains dialogue and directions."],
+["Which instrument belongs to the percussion family?","Drum","Violin","Flute","Harp",0,"Drums are percussion instruments."],
+["What does a film director mainly guide?","Film production","Ticket sales","Cinema seating","Food service",0,"The director guides the creative production of a film."],
+["Which term means music without singing?","Instrumental","Dialogue","Subtitle","Remix",0,"Instrumental music is performed without vocals."],
+["What is animation?","Still photography","Creating moving images","Live radio","Audio recording",1,"Animation creates the illusion of movement."],
+["What is a film soundtrack?","Only its poster","Music and audio","Its ticket","Its camera",1,"A soundtrack contains music and other audio."],
+["What is a documentary mainly intended to present?","Fictional magic","Real-world information","Only cartoons","Stage comedy",1,"Documentaries explore real subjects and events."]
+],
+"Science": [
+["Which planet is known as the Red Planet?","Venus","Mars","Jupiter","Mercury",1,"Iron-rich dust gives Mars its reddish appearance."],
+["What gas do plants absorb?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants use carbon dioxide during photosynthesis."],
+["What is the chemical formula for water?","CO2","H2O","O2","NaCl",1,"Water contains two hydrogen atoms and one oxygen atom."],
+["Which organ pumps blood?","Lungs","Brain","Heart","Kidney",2,"The heart pumps blood around the body."],
+["What force pulls objects toward Earth?","Magnetism","Gravity","Friction","Electricity",1,"Gravity attracts objects with mass."],
+["What is the smallest basic unit of an element?","Cell","Atom","Tissue","Organ",1,"An atom is the basic unit of a chemical element."],
+["Which vitamin can the body make with sunlight exposure?","Vitamin A","Vitamin B12","Vitamin C","Vitamin D",3,"Sunlight helps the skin produce vitamin D."],
+["What is the process of liquid becoming gas?","Freezing","Condensation","Evaporation","Melting",2,"Evaporation changes liquid into gas."],
+["Which blood cells help fight infection?","Red cells","White cells","Platelets","Plasma",1,"White blood cells help defend the body."],
+["What is the approximate speed of light in vacuum?","300,000 km/s","30 km/s","3,000 km/s","3 million km/s",0,"Light travels at about 300,000 kilometres per second."]
+],
+"Technology & AI": [
+["What does AI stand for?","Automatic Internet","Artificial Intelligence","Advanced Input","Applied Information",1,"AI means Artificial Intelligence."],
+["Which device is used to type text?","Monitor","Keyboard","Speaker","Printer",1,"A keyboard is an input device."],
+["What does Wi-Fi provide?","Wireless networking","Printing ink","Extra memory","Battery power",0,"Wi-Fi connects devices wirelessly to a network."],
+["What is a chatbot?","A talking computer program","A printer","A cable","A monitor",0,"A chatbot communicates with users through text or voice."],
+["Which is an example of cloud storage?","Online file storage","A keyboard","A CPU fan","A USB cable",0,"Cloud storage keeps files on remote internet-connected servers."],
+["What does CPU stand for?","Central Processing Unit","Computer Power Utility","Control Program User","Central Print Unit",0,"CPU stands for Central Processing Unit."],
+["What is machine learning?","A type of screen","Systems learning patterns from data","A printer setting","A computer game only",1,"Machine learning uses data to identify patterns and make predictions."],
+["Which technology helps protect information using encryption?","Cryptography","Animation","Compression","Formatting",0,"Cryptography includes techniques such as encryption."],
+["What is an algorithm?","A step-by-step procedure","A computer brand","A screen type","A storage cable",0,"An algorithm is a defined sequence of steps to solve a problem."],
+["What is a neural network inspired by?","The human brain","A car engine","A keyboard","A satellite dish",0,"Artificial neural networks are loosely inspired by brain networks."]
+],
+"Nature & Environment": [
+["Which is the largest land animal?","Elephant","Lion","Giraffe","Tiger",0,"The African elephant is the largest living land animal."],
+["Which gas is important for photosynthesis?","Carbon dioxide","Helium","Neon","Argon",0,"Plants use carbon dioxide in photosynthesis."],
+["What is a habitat?","An animal's natural home","A type of cloud","A mineral","A weather tool",0,"A habitat is the natural environment where an organism lives."],
+["Which energy source is renewable?","Coal","Solar","Petrol","Diesel",1,"Solar energy is renewable."],
+["What do bees collect from flowers?","Nectar","Sand","Salt","Leaves",0,"Bees collect nectar and pollen from flowers."],
+["What is biodiversity?","Variety of life","Only one species","Air temperature","Ocean depth",0,"Biodiversity means the variety of living organisms."],
+["Which layer helps protect Earth from much ultraviolet radiation?","Ozone layer","Soil layer","Cloud layer","Mantle",0,"The ozone layer absorbs much of the Sun's harmful UV radiation."],
+["What is deforestation?","Planting forests","Clearing forests","Cleaning rivers","Saving wildlife",1,"Deforestation is the removal of forests."],
+["Which process returns water from plants to the atmosphere?","Transpiration","Digestion","Combustion","Germination",0,"Plants release water vapour through transpiration."],
+["What is compost mainly made from?","Decomposed organic matter","Plastic","Metal","Glass",0,"Compost is made from decomposed organic materials."]
+],
+"Space": [
+["Which star is closest to Earth?","Sirius","The Sun","Polaris","Vega",1,"The Sun is Earth's nearest star."],
+["Which planet has prominent rings?","Mars","Saturn","Mercury","Venus",1,"Saturn is famous for its ring system."],
+["What is Earth's natural satellite?","The Moon","The Sun","Mars","Europa",0,"The Moon orbits Earth."],
+["What is a galaxy?","A system of stars and other matter","A single planet","A type of rocket","A space suit",0,"A galaxy contains stars, gas, dust and dark matter."],
+["What is the name of our galaxy?","Andromeda","Milky Way","Whirlpool","Sombrero",1,"Our Solar System is in the Milky Way."],
+["Which planet is largest in our Solar System?","Earth","Jupiter","Neptune","Venus",1,"Jupiter is the largest planet in our Solar System."],
+["What is an astronaut?","A space traveller","A deep-sea diver","A weather reporter","A pilot only",0,"An astronaut is trained for spaceflight."],
+["What causes a solar eclipse?","Moon moves between Earth and Sun","Earth moves between Sun and Moon","Mars blocks sunlight","Clouds cover the Sun",0,"A solar eclipse occurs when the Moon blocks some sunlight from reaching Earth."],
+["What is a light-year a measure of?","Distance","Time","Brightness","Temperature",0,"A light-year is the distance light travels in one year."],
+["Which planet is famous for its Great Red Spot?","Jupiter","Mercury","Earth","Uranus",0,"The Great Red Spot is a giant storm on Jupiter."]
+],
+"History": [
+["Who was the first Mughal emperor in India?","Akbar","Babur","Shah Jahan","Aurangzeb",1,"Babur founded the Mughal Empire in India."],
+["In which year did India gain independence?","1942","1947","1950","1962",1,"India became independent on 15 August 1947."],
+["Who is known for leading India's non-violent independence movement?","Mahatma Gandhi","Ashoka","Akbar","Subhas Chandra Bose",0,"Gandhi led major non-violent campaigns for independence."],
+["Which ancient civilisation built the city of Harappa?","Indus Valley Civilisation","Roman Civilisation","Greek Civilisation","Mayan Civilisation",0,"Harappa was a major Indus Valley city."],
+["Who was the first emperor of the Maurya dynasty?","Ashoka","Chandragupta Maurya","Harsha","Samudragupta",1,"Chandragupta Maurya founded the Maurya Empire."],
+["The French Revolution began in which year?","1776","1789","1815","1914",1,"The French Revolution began in 1789."],
+["Who built the Taj Mahal?","Akbar","Babur","Shah Jahan","Humayun",2,"Mughal emperor Shah Jahan commissioned the Taj Mahal."],
+["Which movement began in 1942 in India?","Quit India Movement","Swadeshi Movement","Non-Cooperation Movement","Khilafat Movement",0,"The Quit India Movement began in August 1942."],
+["Who was the first woman ruler of the Delhi Sultanate?","Razia Sultan","Nur Jahan","Rani Lakshmibai","Jahanara",0,"Razia Sultan ruled the Delhi Sultanate in the 13th century."],
+["Which event is associated with 1914?","Start of World War I","End of World War II","French Revolution","Fall of Berlin Wall",0,"World War I began in 1914."]
+],
+"Indian Polity": [
+["When did the Constitution of India come into effect?","15 August 1947","26 January 1950","2 October 1950","26 November 1949",1,"It came into effect on 26 January 1950."],
+["Who is the constitutional head of India?","Prime Minister","President","Chief Justice","Governor",1,"The President is the constitutional head of the Union."],
+["What is the lower house of Parliament called?","Rajya Sabha","Lok Sabha","Vidhan Parishad","Supreme Court",1,"The Lok Sabha is the lower house of Parliament."],
+["How many fundamental duties are currently listed in the Constitution?","8","10","11","12",2,"There are 11 fundamental duties."],
+["Who presides over the Lok Sabha?","President","Speaker","Prime Minister","Governor",1,"The Speaker presides over Lok Sabha proceedings."],
+["Which body conducts elections in India?","Election Commission of India","Finance Commission","UPSC","NITI Aayog",0,"The Election Commission supervises elections."],
+["What is the minimum voting age in India?","16","18","21","25",1,"Indian citizens can vote from age 18, subject to registration and eligibility."],
+["Which part of the Constitution contains Fundamental Rights?","Part I","Part II","Part III","Part IV",2,"Fundamental Rights are in Part III."],
+["Who appoints the Prime Minister of India?","President","Chief Justice","Lok Sabha Speaker","Election Commission",0,"The President appoints the Prime Minister."],
+["India is described in its Constitution as a what?","Monarchy","Sovereign socialist secular democratic republic","Military state","Colony",1,"The Preamble describes India as a sovereign socialist secular democratic republic."]
+],
+"General Knowledge": [
+["What is the capital of Japan?","Seoul","Tokyo","Beijing","Bangkok",1,"Tokyo is the capital of Japan."],
+["Which is the largest ocean?","Atlantic","Indian","Pacific","Arctic",2,"The Pacific Ocean is the largest."],
+["How many days are in a leap year?","365","366","364","360",1,"A leap year has 366 days."],
+["What is the currency of the United Kingdom?","Euro","Pound sterling","Dollar","Yen",1,"The UK uses the pound sterling."],
+["Which is the largest continent by area?","Africa","Asia","Europe","Australia",1,"Asia is the largest continent."],
+["What is the capital of Australia?","Sydney","Melbourne","Canberra","Perth",2,"Canberra is Australia's capital."],
+["How many colours are traditionally named in a rainbow?","5","6","7","8",2,"The traditional list contains seven colours."],
+["Which language has the most native speakers worldwide?","English","Mandarin Chinese","Spanish","French",1,"Mandarin Chinese has the most native speakers."],
+["Which Indian state is known as the Land of Five Rivers?","Punjab","Gujarat","Kerala","Assam",0,"Punjab means land of five rivers."],
+["What is the study of maps called?","Geology","Cartography","Biology","Astronomy",1,"Cartography is the study and practice of making maps."]
+],
+"Computer Science & Education": [
+["Which language is commonly used to structure web pages?","HTML","Python","SQL","C",0,"HTML structures the content of web pages."],
+["What does URL stand for?","Uniform Resource Locator","Universal Record Link","User Reference List","Unified Route Language",0,"URL stands for Uniform Resource Locator."],
+["Which data structure follows FIFO?","Stack","Queue","Tree","Graph",1,"A queue follows First In, First Out."],
+["Which data structure follows LIFO?","Queue","Stack","Array","Graph",1,"A stack follows Last In, First Out."],
+["What does SQL help manage?","Relational databases","Images only","Computer screens","Sound files",0,"SQL is used to query and manage relational databases."],
+["What is an operating system?","Software managing computer resources","A web browser only","A programming language","A storage device",0,"An operating system manages hardware and software resources."],
+["Which symbol commonly begins a JavaScript single-line comment?","//","##","<!--","**",0,"JavaScript single-line comments begin with //."],
+["What is debugging?","Finding and fixing program errors","Deleting all files","Designing a logo","Installing a monitor",0,"Debugging is the process of finding and fixing errors."],
+["Which number system uses only 0 and 1?","Decimal","Binary","Octal","Hexadecimal",1,"Binary uses two digits: 0 and 1."],
+["What is an array?","A collection of elements","A computer virus","A network cable","A screen resolution",0,"An array stores a collection of elements."]
+]
+};
+
+const levels = ["Beginner","Intermediate","Advanced"];
+let questions = [];
+let current = 0;
+let score = 0;
+let selected = null;
+let answered = false;
+
+function startQuiz(){
+    const category = document.getElementById("category").value;
+    const difficulty = document.getElementById("difficulty").value;
+    const all = bank[category];
+
+    // Each category has 10 questions. The level setting labels
+    // the selected quiz; the question bank is currently shared
+    // across levels until level-specific questions are added.
+    questions = all.map((q,i)=>({
+        text:q[0], options:q.slice(1,5), answer:q[5],
+        explanation:q[6],
+        difficulty: levels[Math.floor(i/4)] || "Advanced"
+    }));
+
+    if(difficulty==="Beginner") questions=questions.slice(0,4);
+    if(difficulty==="Intermediate") questions=questions.slice(4,7);
+    if(difficulty==="Advanced") questions=questions.slice(7,10);
+
+    current=0; score=0;
+    document.getElementById("setup").style.display="none";
+    document.getElementById("resultArea").style.display="none";
+    document.getElementById("quizArea").style.display="block";
+    showQuestion();
+}
+
+function showQuestion(){
+    selected=null; answered=false;
+    const q=questions[current];
+    document.getElementById("progress").textContent=
+        "Question "+(current+1)+" of "+questions.length;
+    document.getElementById("question").textContent=q.text;
+    const options=document.getElementById("options");
+    options.innerHTML="";
+    q.options.forEach((option,index)=>{
+        const button=document.createElement("button");
+        button.className="option";
+        button.textContent=String.fromCharCode(65+index)+". "+option;
+        button.onclick=()=>{
+            if(answered)return;
+            selected=index;
+            document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+            button.classList.add("selected");
+        };
+        options.appendChild(button);
+    });
+    document.getElementById("explanation").hidden=true;
+    document.getElementById("submit").hidden=false;
+    document.getElementById("submit").disabled=false;
+    document.getElementById("next").hidden=true;
+}
+
+function checkAnswer(){
+    if(selected===null){alert("Please select an answer first.");return;}
+    if(answered)return;
+    answered=true;
+    const q=questions[current];
+    const buttons=document.querySelectorAll(".option");
+    buttons[q.answer].classList.add("correct");
+    if(selected===q.answer)score++;
+    else buttons[selected].classList.add("wrong");
+    const explanation=document.getElementById("explanation");
+    explanation.textContent=(selected===q.answer?"Correct! ":"Not quite. ")+q.explanation;
+    explanation.hidden=false;
+    document.getElementById("submit").hidden=true;
+    document.getElementById("next").hidden=false;
+    document.getElementById("next").textContent=
+        current===questions.length-1?"See Results":"Next Question →";
+}
+
+function nextQuestion(){
+    current++;
+    if(current<questions.length)showQuestion();
+    else showResults();
+}
+
+function showResults(){
+    document.getElementById("quizArea").style.display="none";
+    document.getElementById("resultArea").style.display="block";
+    document.getElementById("score").textContent=
+        "Your Score: "+score+" / "+questions.length;
+    document.getElementById("message").textContent=
+        score===questions.length?"Excellent work!":score>=questions.length/2?
+        "Good effort! Keep practising.":"Keep learning and try again!";
+}
+
+function restartQuiz(){
+    document.getElementById("resultArea").style.display="none";
+    document.getElementById("setup").style.display="block";
+}
+</script>
+</body>
+</html>
+```

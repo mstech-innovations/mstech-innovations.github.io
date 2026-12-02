@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS TECH | Coding Lab</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    padding:25px;
+    background:#080d0b;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+.container{max-width:1000px;margin:auto}
+h1,h2{color:#a6ff4d}
+.subtitle{color:#aaa}
+.panel{
+    background:#121c16;
+    border:1px solid #293b2e;
+    border-radius:14px;
+    padding:22px;
+    margin:22px 0;
+}
+label{display:block;margin-top:15px;color:#ccc}
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:7px;
+    border-radius:7px;
+    border:1px solid #405343;
+    background:#080d0b;
+    color:white;
+}
+textarea{
+    min-height:120px;
+    resize:vertical;
+    font-family:monospace;
+}
+button{
+    padding:11px 17px;
+    margin-top:15px;
+    border:0;
+    border-radius:7px;
+    background:#a6ff4d;
+    color:#080d0b;
+    font-weight:bold;
+    cursor:pointer;
+}
+.card{
+    background:#19251d;
+    border:1px solid #354a39;
+    border-radius:10px;
+    padding:17px;
+    margin-top:12px;
+}
+.card p{color:#ccc;line-height:1.5}
+.delete{background:#ff7777}
+pre{
+    background:#080d0b;
+    padding:14px;
+    overflow-x:auto;
+    border-radius:8px;
+    color:#a6ff4d;
+    white-space:pre-wrap;
+}
+a{color:#a6ff4d}
+#message{color:#a6ff4d}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="admin.html">← Back to Admin Dashboard</a>
+
+<h1>💻 MS TECH Coding Lab</h1>
+<p class="subtitle">Manage coding lessons and practice exercises.</p>
+
+<section class="panel">
+<h2>Add a Coding Lesson</h2>
+
+<form id="lessonForm">
+
+<label>Programming Language</label>
+<select id="language">
+<option>Python</option>
+<option>C</option>
+<option>C++</option>
+<option>Java</option>
+<option>HTML</option>
+<option>CSS</option>
+<option>JavaScript</option>
+</select>
+
+<label>Difficulty</label>
+<select id="level">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<label>Lesson Title</label>
+<input id="title" placeholder="Example: Python Variables" required>
+
+<label>Lesson Description</label>
+<textarea id="description" placeholder="Explain the lesson..." required></textarea>
+
+<label>Example Code</label>
+<textarea id="code" placeholder="Write example code here..." required></textarea>
+
+<button type="submit">Save Lesson</button>
+</form>
+
+<p id="message"></p>
+</section>
+
+<section class="panel">
+<h2>Lesson Library</h2>
+
+<label>Filter by Language</label>
+<select id="filterLanguage">
+<option value="All">All Languages</option>
+<option>Python</option>
+<option>C</option>
+<option>C++</option>
+<option>Java</option>
+<option>HTML</option>
+<option>CSS</option>
+<option>JavaScript</option>
+</select>
+
+<div id="lessonList"></div>
+</section>
+
+<section class="panel">
+<h2>Code Practice Area</h2>
+<p class="subtitle">
+Paste code here to review it. This demo does not automatically
+run code or repair programming errors.
+</p>
+
+<label>Programming Language</label>
+<select id="practiceLanguage">
+<option>Python</option>
+<option>C</option>
+<option>C++</option>
+<option>Java</option>
+<option>HTML</option>
+<option>CSS</option>
+<option>JavaScript</option>
+</select>
+
+<label>Your Code</label>
+<textarea id="practiceCode" placeholder="Paste your code here..."></textarea>
+
+<button onclick="reviewCode()">Review Code</button>
+
+<div id="reviewResult"></div>
+</section>
+
+</div>
+
+<script>
+let lessons = JSON.parse(localStorage.getItem("codingLessons") || "[]");
+
+const form = document.getElementById("lessonForm");
+const message = document.getElementById("message");
+const lessonList = document.getElementById("lessonList");
+
+function saveLessons(){
+    localStorage.setItem("codingLessons",JSON.stringify(lessons));
+}
+
+function displayLessons(){
+    lessonList.innerHTML="";
+
+    const filter=document.getElementById("filterLanguage").value;
+
+    const filtered=lessons.filter(lesson =>
+        filter==="All" || lesson.language===filter
+    );
+
+    if(filtered.length===0){
+        lessonList.textContent="No lessons added yet.";
+    }
+
+    filtered.forEach((lesson,index)=>{
+        const originalIndex=lessons.indexOf(lesson);
+
+        const card=document.createElement("div");
+        card.className="card";
+
+        const heading=document.createElement("h3");
+        heading.textContent=lesson.title;
+
+        const info=document.createElement("p");
+        info.textContent=lesson.language+" | "+lesson.level;
+
+        const description=document.createElement("p");
+        description.textContent=lesson.description;
+
+        const code=document.createElement("pre");
+        code.textContent=lesson.code;
+
+        const remove=document.createElement("button");
+        remove.className="delete";
+        remove.textContent="Delete";
+
+        remove.onclick=()=>{
+            if(confirm("Delete this lesson?")){
+                lessons.splice(originalIndex,1);
+                saveLessons();
+                displayLessons();
+            }
+        };
+
+        card.append(heading,info,description,code,remove);
+        lessonList.appendChild(card);
+    });
+}
+
+form.addEventListener("submit",function(event){
+    event.preventDefault();
+
+    lessons.push({
+        language:document.getElementById("language").value,
+        level:document.getElementById("level").value,
+        title:document.getElementById("title").value.trim(),
+        description:document.getElementById("description").value.trim(),
+        code:document.getElementById("code").value.trim()
+    });
+
+    saveLessons();
+    form.reset();
+
+    message.textContent="Lesson saved successfully!";
+    displayLessons();
+});
+
+document.getElementById("filterLanguage")
+.addEventListener("change",displayLessons);
+
+function reviewCode(){
+    const code=document.getElementById("practiceCode").value.trim();
+    const language=document.getElementById("practiceLanguage").value;
+    const result=document.getElementById("reviewResult");
+
+    if(!code){
+        result.textContent="Please paste some code first.";
+        return;
+    }
+
+    result.innerHTML="";
+    const heading=document.createElement("h3");
+    heading.textContent="Code received";
+
+    const info=document.createElement("p");
+    info.textContent="Language: "+language+
+    ". This demo stores no code and does not execute or repair it.";
+
+    const note=document.createElement("p");
+    note.textContent="To get an accurate correction, use a language-specific compiler or connect a secure code-analysis service in a future version.";
+
+    result.append(heading,info,note);
+}
+
+displayLessons();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS TECH | Study Hub</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #080d0b;
+    color: white;
+}
+header { text-align: center; margin-bottom: 30px; }
+header h1 { color: #39ff88; font-size: 32px; }
+header p { color: #aaa; }
+.container { max-width: 1000px; margin: auto; }
+.card {
+    background: #121b16;
+    border: 1px solid #263c2e;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+h2 { color: #39ff88; }
+label { display: block; margin: 14px 0 7px; }
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #34513e;
+    border-radius: 7px;
+    background: #09110c;
+    color: white;
+}
+textarea { min-height: 110px; resize: vertical; }
+button {
+    margin-top: 15px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #39ff88;
+    color: #07120b;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { opacity: .85; }
+.material {
+    background: #0b140e;
+    border: 1px solid #2b4934;
+    padding: 16px;
+    border-radius: 9px;
+    margin-top: 13px;
+}
+.material h3 { color: #39ff88; }
+.small { color: #aaa; font-size: 13px; }
+.delete { background: #ff5555; color: white; }
+#search { margin-bottom: 15px; }
+.notice {
+    padding: 13px;
+    border-left: 4px solid #39ff88;
+    background: #102016;
+    color: #c7d8cc;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>MS TECH — STUDY HUB</h1>
+    <p>Learn Anything. Think Smarter. Build Your Future.</p>
+</header>
+
+<div class="container">
+
+    <section class="card">
+        <h2>📚 Add Study Material</h2>
+
+        <form id="materialForm">
+            <label>Education Level</label>
+            <select id="education" required>
+                <option value="">Select level</option>
+                <option>School (Class 6–12)</option>
+                <option>Undergraduate (UG)</option>
+                <option>Postgraduate (PG)</option>
+            </select>
+
+            <label>Class / Course</label>
+            <input id="course" placeholder="Example: Class 10, BCA, BBA, MCA" required>
+
+            <label>Subject</label>
+            <input id="subject" placeholder="Example: Mathematics, Computer Science" required>
+
+            <label>Difficulty Level</label>
+            <select id="difficulty" required>
+                <option value="">Select difficulty</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <label>Material Title</label>
+            <input id="title" placeholder="Example: Introduction to Python" required>
+
+            <label>Study Notes / Description</label>
+            <textarea id="notes" placeholder="Write the study notes or a short description..." required></textarea>
+
+            <label>Update Month</label>
+            <input id="month" type="month" required>
+
+            <button type="submit">＋ Save Study Material</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>📖 Study Library</h2>
+
+        <input id="search" placeholder="Search by course, subject or title...">
+
+        <div id="materialList"></div>
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong> This first version saves material details in this browser on this device.
+        It does not yet upload or share PDF files between users. Cloud storage and shared PDF downloads
+        will require a backend, which we can connect in a later stage.
+    </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = "msTechStudyMaterials";
+
+let materials = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+const form = document.getElementById("materialForm");
+const list = document.getElementById("materialList");
+const search = document.getElementById("search");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const material = {
+        id: Date.now(),
+        education: document.getElementById("education").value,
+        course: document.getElementById("course").value.trim(),
+        subject: document.getElementById("subject").value.trim(),
+        difficulty: document.getElementById("difficulty").value,
+        title: document.getElementById("title").value.trim(),
+        notes: document.getElementById("notes").value.trim(),
+        month: document.getElementById("month").value
+    };
+
+    materials.push(material);
+    saveMaterials();
+    form.reset();
+    showMaterials();
+
+    alert("Study material saved successfully!");
+});
+
+function saveMaterials() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(materials));
+}
+
+function showMaterials() {
+    const keyword = search.value.toLowerCase();
+
+    const filtered = materials.filter(item =>
+        [item.education, item.course, item.subject, item.title]
+        .some(value => value.toLowerCase().includes(keyword))
+    );
+
+    list.innerHTML = "";
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p class='small'>No study materials found. Add your first material above.</p>";
+        return;
+    }
+
+    filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "material";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const details = document.createElement("p");
+        details.className = "small";
+        details.textContent =
+            item.education + " | " + item.course + " | " +
+            item.subject + " | " + item.difficulty + " | Updated: " + item.month;
+
+        const notes = document.createElement("p");
+        notes.style.whiteSpace = "pre-wrap";
+        notes.textContent = item.notes;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete";
+        deleteButton.textContent = "Delete Material";
+        deleteButton.addEventListener("click", () => deleteMaterial(item.id));
+
+        card.append(heading, details, notes, deleteButton);
+        list.appendChild(card);
+    });
+}
+
+function deleteMaterial(id) {
+    if (!confirm("Delete this study material?")) return;
+
+    materials = materials.filter(item => item.id !== id);
+    saveMaterials();
+    showMaterials();
+}
+
+search.addEventListener("input", showMaterials);
+
+showMaterials();
+</script>
+
+</body>
+</html>

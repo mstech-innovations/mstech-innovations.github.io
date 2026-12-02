@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore future career opportunities and build your career roadmap with MS TECH.">
+<title>MS TECH | Future Career Builder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #080d0b;
+    color: white;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #39ff88;
+    font-size: 30px;
+}
+
+header p {
+    color: #c7d8cc;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.card {
+    background: #121b16;
+    border: 1px solid #263c2e;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #39ff88;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #34513e;
+    border-radius: 7px;
+    background: #09110c;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 1px solid #39ff88;
+    border-color: #39ff88;
+}
+
+select option {
+    background: #09110c;
+    color: white;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 15px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #39ff88;
+    color: #07120b;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+.job {
+    background: #0b140e;
+    border: 1px solid #2b4934;
+    padding: 20px;
+    border-radius: 9px;
+    margin-top: 18px;
+}
+
+.job h3 {
+    color: #39ff88;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.job p {
+    line-height: 1.7;
+}
+
+.job-section {
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 1px solid #263c2e;
+}
+
+.job-section strong {
+    color: #39ff88;
+    font-size: 15px;
+}
+
+.small {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.delete {
+    background: #ff5555;
+    color: white;
+}
+
+.notice {
+    padding: 15px;
+    border-left: 4px solid #39ff88;
+    background: #102016;
+    color: #c7d8cc;
+    line-height: 1.7;
+    border-radius: 5px;
+}
+
+.career-count {
+    color: #39ff88;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.empty-message {
+    color: #aaa;
+    padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .job {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MS TECH — FUTURE CAREER BUILDER</h1>
+    <p>
+        Discover Future Opportunities. Develop Essential Skills.
+        Build Your Career.
+    </p>
+</header>
+
+<div class="container">
+
+    <!-- CAREER EXPLORER -->
+
+    <section class="card">
+
+        <h2>🚀 Explore Future Career Departments</h2>
+
+        <p>
+            Explore opportunities in technology, engineering,
+            business, healthcare and creative industries.
+        </p>
+
+        <label for="departmentFilter">Choose Department</label>
+
+        <select id="departmentFilter">
+            <option value="">All Departments</option>
+            <option>Artificial Intelligence</option>
+            <option>Data Science & Analytics</option>
+            <option>Cybersecurity</option>
+            <option>Cloud Computing & DevOps</option>
+            <option>Robotics & Automation</option>
+            <option>Design & Creativity</option>
+            <option>Renewable Energy</option>
+            <option>Digital Business & Marketing</option>
+            <option>Healthcare Technology</option>
+            <option>Software Development</option>
+        </select>
+
+        <label for="search">Search Careers</label>
+
+        <input
+            id="search"
+            type="text"
+            placeholder="Search job roles, departments or skills..."
+        >
+
+        <p class="career-count" id="careerCount"></p>
+
+    </section>
+
+
+    <!-- ADD CAREER -->
+
+    <section class="card">
+
+        <h2>💼 Add a Career Path</h2>
+
+        <p class="small">
+            Add more career opportunities to your Career Library.
+        </p>
+
+        <form id="careerForm">
+
+            <label for="department">Department</label>
+
+            <select id="department" required>
+                <option value="">Select Department</option>
+                <option>Artificial Intelligence</option>
+                <option>Data Science & Analytics</option>
+                <option>Cybersecurity</option>
+                <option>Cloud Computing & DevOps</option>
+                <option>Robotics & Automation</option>
+                <option>Design & Creativity</option>
+                <option>Renewable Energy</option>
+                <option>Digital Business & Marketing</option>
+                <option>Healthcare Technology</option>
+                <option>Software Development</option>
+            </select>
+
+
+            <label for="role">Job Role</label>
+
+            <input
+                id="role"
+                type="text"
+                placeholder="Example: AI Engineer"
+                required
+            >
+
+
+            <label for="level">Difficulty Level</label>
+
+            <select id="level" required>
+                <option value="">Select Level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+
+            <label for="duration">Estimated Learning Time</label>
+
+            <input
+                id="duration"
+                type="text"
+                placeholder="Example: 6–12 months"
+                required
+            >
+
+
+            <label for="skills">Required Skills</label>
+
+            <textarea
+                id="skills"
+                placeholder="Enter the important skills..."
+                required
+            ></textarea>
+
+
+            <label for="roadmap">Learning Roadmap</label>
+
+            <textarea
+                id="roadmap"
+                placeholder="Step 1: Learn fundamentals&#10;Step 2: Practise&#10;Step 3: Build projects"
+                required
+            ></textarea>
+
+
+            <label for="learning">How to Learn</label>
+
+            <textarea
+                id="learning"
+                placeholder="Explain how students can learn these skills."
+                required
+            ></textarea>
+
+
+            <label for="description">Career Description</label>
+
+            <textarea
+                id="description"
+                placeholder="Explain what this professional does."
+                required
+            ></textarea>
+
+
+            <button type="submit">
+                ＋ Save Career Path
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- CAREER LIBRARY -->
+
+    <section class="card">
+
+        <h2>📚 Future Career Library</h2>
+
+        <p class="small">
+            Explore career descriptions, required skills,
+            learning time and roadmaps.
+        </p>
+
+        <div id="careerList"></div>
+
+    </section>
+
+
+    <!-- NOTICE -->
+
+    <div class="notice">
+
+        <strong>Important Career Note:</strong>
+
+        These career paths cover areas experiencing technological,
+        scientific and industry developments. Opportunities can change
+        over time. Learning these skills does not guarantee employment.
+        Practical projects, experience and continuous learning are important.
+
+        <br><br>
+
+        Manually added careers are saved in this browser on this device.
+        They are not yet shared with other website visitors.
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// PART 1 — STORAGE
+// ==========================================
+
+const STORAGE_KEY = "msTechCareerPaths";
+
+let careers = [];
+
+
+// ==========================================
+// PART 2 — DEFAULT CAREER LIBRARY
+// ==========================================
+
+const defaultCareers = [
+
+{
+    id: 1001,
+    department: "Artificial Intelligence",
+    role: "AI / Machine Learning Engineer",
+    level: "Advanced",
+    duration: "6–12 months",
+    skills: "Python, Mathematics, Statistics, Machine Learning, Deep Learning, Data Processing",
+    description: "Develops intelligent systems that learn from data and perform tasks such as predictions, recommendations and automation.",
+    roadmap: "Step 1: Learn Python programming.\nStep 2: Study mathematics and statistics.\nStep 3: Learn machine learning fundamentals.\nStep 4: Study deep learning and neural networks.\nStep 5: Build AI projects and a portfolio.",
+    learning: "Practise Python, study machine learning concepts, explore datasets and build practical AI projects."
+},
+
+{
+    id: 1002,
+    department: "Data Science & Analytics",
+    role: "Data Scientist",
+    level: "Advanced",
+    duration: "8–12 months",
+    skills: "Python, Statistics, SQL, Data Analysis, Machine Learning, Data Visualization",
+    description: "Studies large datasets to discover patterns, generate insights and help organizations make informed decisions.",
+    roadmap: "Step 1: Learn Python and SQL.\nStep 2: Study statistics and probability.\nStep 3: Learn data cleaning and analysis.\nStep 4: Study machine learning.\nStep 5: Complete real-world data science projects.",
+    learning: "Work with public datasets, practise data analysis and create projects that explain useful findings."
+},
+
+{
+    id: 1003,
+    department: "Cybersecurity",
+    role: "Cybersecurity Analyst",
+    level: "Intermediate",
+    duration: "6–12 months",
+    skills: "Networking Fundamentals, Operating Systems, Security Concepts, Risk Analysis, Communication",
+    description: "Helps organizations protect computers, networks and information by identifying security risks and monitoring systems.",
+    roadmap: "Step 1: Learn computer fundamentals.\nStep 2: Understand networking.\nStep 3: Study operating systems.\nStep 4: Learn cybersecurity principles.\nStep 5: Practise with authorized security labs and defensive projects.",
+    learning: "Study networking and security fundamentals, use legal training labs and practise defensive security exercises."
+},
+
+{
+    id: 1004,
+    department: "Cloud Computing & DevOps",
+    role: "Cloud Engineer",
+    level: "Intermediate",
+    duration: "6–12 months",
+    skills: "Linux, Networking, Cloud Fundamentals, Python, Databases, Cloud Architecture",
+    description: "Designs, manages and maintains applications and infrastructure using cloud computing platforms.",
+    roadmap: "Step 1: Learn computer networking.\nStep 2: Study Linux fundamentals.\nStep 3: Understand cloud computing.\nStep 4: Practise cloud deployment concepts.\nStep 5: Build cloud-based projects.",
+    learning: "Practise Linux and networking, explore cloud platforms and complete cloud learning projects."
+},
+
+{
+    id: 1005,
+    department: "Cloud Computing & DevOps",
+    role: "DevOps / Site Reliability Engineer",
+    level: "Advanced",
+    duration: "8–12 months",
+    skills: "Linux, Git, Python, Cloud Computing, Automation, CI/CD, Monitoring",
+    description: "Improves software delivery and system reliability through automation, infrastructure management and monitoring.",
+    roadmap: "Step 1: Learn Linux and Git.\nStep 2: Study scripting and programming.\nStep 3: Understand cloud infrastructure.\nStep 4: Learn CI/CD and automation concepts.\nStep 5: Build deployment and monitoring projects.",
+    learning: "Practise scripting, version control, deployment workflows and system monitoring using learning projects."
+},
+
+{
+    id: 1006,
+    department: "Robotics & Automation",
+    role: "Robotics and Automation Engineer",
+    level: "Advanced",
+    duration: "8–18 months",
+    skills: "Programming, Electronics Fundamentals, Mathematics, Robotics, Sensors, Automation",
+    description: "Works on robotic systems and automated technologies used in manufacturing, research and other industries.",
+    roadmap: "Step 1: Learn programming fundamentals.\nStep 2: Study mathematics and basic electronics.\nStep 3: Understand sensors and robotics concepts.\nStep 4: Explore robotics simulation.\nStep 5: Develop robotics and automation projects.",
+    learning: "Study programming, electronics and robotics theory. Start with simulations and supervised educational projects."
+},
+
+{
+    id: 1007,
+    department: "Design & Creativity",
+    role: "UI/UX and Product Designer",
+    level: "Intermediate",
+    duration: "4–8 months",
+    skills: "UI Design, UX Research, Wireframing, Prototyping, Creativity, Communication",
+    description: "Designs digital products and user experiences that make websites and applications easier to understand and use.",
+    roadmap: "Step 1: Learn design fundamentals.\nStep 2: Understand user experience.\nStep 3: Practise wireframing.\nStep 4: Learn prototyping tools.\nStep 5: Create a design portfolio.",
+    learning: "Study design principles, analyse existing applications and create sample website and mobile app designs."
+},
+
+{
+    id: 1008,
+    department: "Data Science & Analytics",
+    role: "Data Analyst / Business Intelligence Analyst",
+    level: "Beginner",
+    duration: "4–8 months",
+    skills: "Excel, SQL, Statistics, Data Visualization, Power BI, Communication",
+    description: "Converts business data into reports and visual insights that help organizations understand performance and make decisions.",
+    roadmap: "Step 1: Learn Excel.\nStep 2: Study SQL.\nStep 3: Understand statistics.\nStep 4: Learn data visualization tools.\nStep 5: Build dashboards and analysis projects.",
+    learning: "Practise with sample datasets, create reports and build interactive dashboards."
+},
+
+{
+    id: 1009,
+    department: "Renewable Energy",
+    role: "Renewable Energy Engineer",
+    level: "Advanced",
+    duration: "12–24 months",
+    skills: "Electrical Engineering, Mathematics, Physics, Energy Systems, Sustainability, Problem Solving",
+    description: "Works on technologies that generate and manage energy from renewable sources such as solar and wind.",
+    roadmap: "Step 1: Study physics and mathematics.\nStep 2: Learn electrical engineering fundamentals.\nStep 3: Understand renewable energy systems.\nStep 4: Study energy efficiency and storage.\nStep 5: Work on supervised energy-related projects.",
+    learning: "Study renewable energy technologies, engineering fundamentals and practical energy system examples."
+},
+
+{
+    id: 1010,
+    department: "Digital Business & Marketing",
+    role: "Digital Marketing and AI Marketing Specialist",
+    level: "Intermediate",
+    duration: "4–8 months",
+    skills: "Digital Marketing, SEO, Content Strategy, Analytics, Communication, AI Tools",
+    description: "Uses digital platforms, marketing strategies and data insights to help businesses reach and understand their audiences.",
+    roadmap: "Step 1: Learn marketing fundamentals.\nStep 2: Study SEO and content marketing.\nStep 3: Understand social media strategy.\nStep 4: Learn digital analytics and AI-assisted tools.\nStep 5: Create marketing campaigns and a portfolio.",
+    learning: "Practise content planning, study marketing analytics and create sample campaigns for projects."
+},
+
+{
+    id: 1011,
+    department: "Healthcare Technology",
+    role: "Healthcare Technology Specialist",
+    level: "Intermediate",
+    duration: "6–12 months",
+    skills: "Computer Fundamentals, Healthcare Technology, Data Management, Communication, Digital Systems",
+    description: "Supports the development and use of digital technologies in healthcare, such as health information systems and medical software.",
+    roadmap: "Step 1: Learn computer fundamentals.\nStep 2: Understand digital healthcare systems.\nStep 3: Study data management and privacy.\nStep 4: Explore healthcare software.\nStep 5: Develop educational healthcare technology projects.",
+    learning: "Explore healthcare information systems, learn about responsible data handling and study digital health technologies."
+},
+
+{
+    id: 1012,
+    department: "Software Development",
+    role: "Software and Full Stack Developer",
+    level: "Intermediate",
+    duration: "6–12 months",
+    skills: "HTML, CSS, JavaScript, Python or Java, Databases, APIs, Problem Solving",
+    description: "Designs and develops software applications, websites and digital systems for users and organizations.",
+    roadmap: "Step 1: Learn HTML and CSS.\nStep 2: Study JavaScript.\nStep 3: Learn a backend programming language.\nStep 4: Understand databases and APIs.\nStep 5: Build and publish complete applications.",
+    learning: "Practise programming regularly, build websites and applications and create a portfolio of completed projects."
+}
+
+];
+
+
+// ==========================================
+// PART 3 — HTML ELEMENTS
+// ==========================================
+
+const form = document.getElementById("careerForm");
+const list = document.getElementById("careerList");
+const search = document.getElementById("search");
+const departmentFilter = document.getElementById("departmentFilter");
+const careerCount = document.getElementById("careerCount");
+
+
+// ==========================================
+// PART 4 — SAVE CAREERS
+// ==========================================
+
+function saveCareers() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(careers)
+        );
+
+    } catch (error) {
+
+        alert("Unable to save careers in this browser.");
+
+        console.error(error);
+
+    }
+
+}
+
+
+// ==========================================
+// PART 5 — LOAD AND UPDATE CAREERS
+// ==========================================
+
+function loadCareers() {
+
+    try {
+
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (savedData !== null) {
+
+            const parsedData = JSON.parse(savedData);
+
+            careers = Array.isArray(parsedData)
+                ? parsedData
+                : [];
+
+        } else {
+
+            careers = [];
+
+        }
+
+        // Add all missing default careers.
+        // Existing manually saved careers are preserved.
+
+        defaultCareers.forEach(defaultCareer => {
+
+            const alreadyExists = careers.some(career => {
+
+                return String(career.id) === String(defaultCareer.id);
+
+            });
+
+            if (!alreadyExists) {
+
+                careers.push(defaultCareer);
+
+            }
+
+        });
+
+        saveCareers();
+
+    } catch (error) {
+
+        console.error("Career loading error:", error);
+
+        careers = [...defaultCareers];
+
+        saveCareers();
+
+    }
+
+}
+
+
+// ==========================================
+// PART 6 — ADD CAREER
+// ==========================================
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const career = {
+
+        id: Date.now(),
+
+        department: document.getElementById("department").value,
+
+        role: document.getElementById("role").value.trim(),
+
+        level: document.getElementById("level").value,
+
+        duration: document.getElementById("duration").value.trim(),
+
+        skills: document.getElementById("skills").value.trim(),
+
+        roadmap: document.getElementById("roadmap").value.trim(),
+
+        learning: document.getElementById("learning").value.trim(),
+
+        description: document.getElementById("description").value.trim()
+
+    };
+
+    careers.push(career);
+
+    saveCareers();
+
+    form.reset();
+
+    showCareers();
+
+    alert("Career path saved successfully!");
+
+});
+
+
+// ==========================================
+// PART 7 — CREATE DETAIL SECTION
+// ==========================================
+
+function createSection(title, content) {
+
+    const section = document.createElement("div");
+
+    section.className = "job-section";
+
+    const heading = document.createElement("strong");
+
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+
+    paragraph.style.whiteSpace = "pre-wrap";
+
+    paragraph.textContent = content || "Not specified";
+
+    section.append(heading, paragraph);
+
+    return section;
+
+}
+
+
+// ==========================================
+// PART 8 — DISPLAY CAREERS
+// ==========================================
+
+function showCareers() {
+
+    const keyword = search.value.trim().toLowerCase();
+
+    const selectedDepartment = departmentFilter.value;
+
+    const filtered = careers.filter(career => {
+
+        const matchesDepartment =
+            !selectedDepartment ||
+            career.department === selectedDepartment;
+
+        const searchableText = [
+
+            career.department,
+            career.role,
+            career.skills,
+            career.description,
+            career.roadmap,
+            career.learning
+
+        ].join(" ").toLowerCase();
+
+        return matchesDepartment &&
+            searchableText.includes(keyword);
+
+    });
+
+    list.innerHTML = "";
+
+    careerCount.textContent =
+        "Showing " + filtered.length +
+        " of " + careers.length + " career paths";
+
+
+    if (filtered.length === 0) {
+
+        const message = document.createElement("p");
+
+        message.className = "empty-message";
+
+        message.textContent =
+            "No career paths found. Try another search or department.";
+
+        list.appendChild(message);
+
+        return;
+
+    }
+
+
+    filtered.forEach(career => {
+
+        const card = document.createElement("article");
+
+        card.className = "job";
+
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = career.role;
+
+
+        const department = document.createElement("p");
+
+        department.className = "small";
+
+        department.textContent =
+            career.department + " | " + career.level;
+
+
+        const duration = document.createElement("p");
+
+        duration.textContent =
+            "Estimated Learning Time: " +
+            (career.duration || "Not specified");
+
+
+        const description = document.createElement("p");
+
+        description.textContent = career.description;
+
+
+        const skills = createSection(
+            "Required Skills",
+            career.skills
+        );
+
+
+        const roadmap = createSection(
+            "Learning Roadmap",
+            career.roadmap
+        );
+
+
+        const learning = createSection(
+            "How to Learn",
+            career.learning
+        );
+
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete";
+
+        deleteButton.textContent = "Delete Career";
+
+        deleteButton.addEventListener("click", function() {
+
+            deleteCareer(career.id);
+
+        });
+
+
+        card.append(
+            heading,
+            department,
+            duration,
+            description,
+            skills,
+            roadmap,
+            learning,
+            deleteButton
+        );
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+// ==========================================
+// PART 9 — DELETE CAREER
+// ==========================================
+
+function deleteCareer(id) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this career path?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    careers = careers.filter(career => {
+
+        return String(career.id) !== String(id);
+
+    });
+
+    saveCareers();
+
+    showCareers();
+
+}
+
+
+// ==========================================
+// PART 10 — SEARCH AND FILTER
+// ==========================================
+
+search.addEventListener("input", showCareers);
+
+departmentFilter.addEventListener("change", showCareers);
+
+
+// ==========================================
+// PART 11 — START CAREER BUILDER
+// ==========================================
+
+loadCareers();
+
+showCareers();
+
+</script>
+
+</body>
+</html>

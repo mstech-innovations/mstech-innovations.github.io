@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MS TECH — Learn Anything. Think Smarter. Build Your Future.">
+    <meta name="theme-color" content="#080b0a">
+
+    <title>MS TECH | Learn. Think. Build.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="#home">MS<span>•</span> TECH</a>
+
+    <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-controls="mainNav"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="mainNav" aria-label="Main navigation">
+        <a href="#brain">SST – Soft Skills Training</a>
+        <a href="#coding">Coding Lab</a>
+        <a href="#study">Study Hub</a>
+        <a href="#career">Career</a>
+        <a href="#arena">Quiz Arena</a>
+        <a href="#founder">Founder</a>
+    </nav>
+
+    <a class="button small" href="#arena">Play quiz ↗</a>
+
+</header>
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section class="hero wrap" id="home">
+
+        <div>
+
+            <p class="eyebrow">MOHAMMED SUFIYAN TECHNOLOGY</p>
+
+            <h1>
+                Learn anything.<br>
+                <span>Think smarter.</span><br>
+                Build your future.
+            </h1>
+
+            <p class="lead">
+                A practical learning space for curious minds. Train your thinking,
+                learn technology, explore study materials and prepare for your career.
+            </p>
+
+            <div class="actions">
+                <a class="button" href="#explore">Explore MS TECH ↗</a>
+                <a class="button outline" href="#brain">Start SST – Soft Skills Training ↓</a>
+            </div>
+
+            <p class="muted">
+                Learn Anything. Think Smarter. Build Your Future.
+            </p>
+
+        </div>
+
+        <div class="hero-art">
+
+            <div class="orb">
+                MS<span>•</span>
+                <small>IDEAS → IMPACT</small>
+            </div>
+
+            <b class="float f1">THINK ✦</b>
+            <b class="float f2">01 / LEARN</b>
+            <b class="float f3">BUILD ↗</b>
+
+        </div>
+
+    </section>
+
+
+    <!-- TICKER -->
+    <section class="ticker" aria-label="MS TECH learning values">
+        LEARN ✳ THINK ✳ CREATE ✳ EXPLORE ✳ BUILD ✳ REPEAT ✳
+    </section>
+
+
+    <!-- EXPLORE SECTION -->
+    <section class="wrap section" id="explore">
+
+        <div class="section-head">
+
+            <div>
+                <p class="eyebrow">THE MS TECH ECOSYSTEM</p>
+                <h2>Five ways to <span>level up.</span></h2>
+            </div>
+
+            <p class="muted">
+                Choose a path and start learning at your own pace.
+            </p>
+
+        </div>
+
+        <div class="tiles">
+
+            <a href="#brain">
+                <b>01 / MIND</b>
+                <h3>SST – Soft Skills Training</h3>
+                <p>Communication, leadership, teamwork and critical-thinking challenges.</p>
+                <em>Open SST ↗</em>
+            </a>
+
+            <a href="#coding">
+                <b>02 / CODE</b>
+                <h3>Programming Academy</h3>
+                <p>Beginner-friendly programming lessons, examples and exercises.</p>
+                <em>Explore coding ↗</em>
+            </a>
+
+            <a href="#study">
+                <b>03 / STUDY</b>
+                <h3>Study Hub</h3>
+                <p>Starter notes and practice questions for school, UG and PG.</p>
+                <em>Open Study Hub ↗</em>
+            </a>
+
+            <a href="#career">
+                <b>04 / CAREER</b>
+                <h3>Skills & Career Builder</h3>
+                <p>Build practical skills, projects, resumes and interview confidence.</p>
+                <em>Build your roadmap ↗</em>
+            </a>
+
+            <a href="#arena" class="highlight">
+                <b>05 / PLAY + LEARN</b>
+                <h3>Quiz Arena</h3>
+                <p>Ten categories, multiple questions, scores and explanations.</p>
+                <em>Enter the arena ↗</em>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SST – SOFT SKILLS TRAINING -->
+    <section class="section dark" id="brain">
+
+        <div class="wrap">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">01 — TRAIN YOUR MIND</p>
+                    <h2>SST <span>Soft Skills Training.</span></h2>
+                </div>
+
+                <p class="muted">
+                    Develop essential soft skills through practical challenges.
+                    Improve communication, teamwork, leadership and problem-solving.
+                </p>
+
+            </div>
+
+            <div class="toolbar">
+
+                <label for="brainCategory">
+                    Category
+
+                    <select id="brainCategory">
+                        <option value="all">All categories</option>
+                        <option>Communication Skills</option>
+                        <option>Leadership Skills</option>
+                        <option>Teamwork</option>
+                        <option>Time Management</option>
+                        <option>Critical Thinking</option>
+                        <option>Problem Solving</option>
+                        <option>Decision Making</option>
+                        <option>Creative Thinking</option>
+                        <option>Collaboration Skills</option>
+                    </select>
+
+                </label>
+
+                <label for="brainLevel">
+                    Level
+
+                    <select id="brainLevel">
+                        <option value="all">All levels</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+
+                </label>
+
+                <button class="button" id="startBrain" type="button">
+                    Start 10-question challenge
+                </button>
+
+            </div>
+
+            <div
+                id="brainArea"
+                class="activity empty"
+                aria-live="polite">
+
+                <h3>Ready to build your soft skills?</h3>
+
+                <p>
+                    Choose a category and level to start your SST challenge.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CODING LAB -->
+    <section class="section wrap" id="coding">
+
+        <div class="section-head">
+
+            <div>
+                <p class="eyebrow">02 — PROGRAMMING ACADEMY / CODING LAB</p>
+                <h2>Learn to <span>build.</span></h2>
+            </div>
+
+            <p class="muted">
+                Choose a language to read a starter lesson, example and practice question.
+            </p>
+
+        </div>
+
+        <div class="toolbar">
+
+            <label for="languageSelect">
+                Language
+
+                <select id="languageSelect">
+                    <option>HTML</option>
+                    <option>CSS</option>
+                    <option>JavaScript</option>
+                    <option>Python</option>
+                    <option>C</option>
+                    <option>C++</option>
+                    <option>Java</option>
+                </select>
+
+            </label>
+
+            <label for="codingLevel">
+                Level
+
+                <select id="codingLevel">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+
+            </label>
+
+        </div>
+
+        <button class="button" id="startLearning" type="button">
+    START LEARNING →
+</button>
+
+<div id="lessonPanel" class="panel" aria-live="polite">
+    <p class="muted">Select a language and level, then click START LEARNING.</p>
+</div>
+
+    <!-- STUDY HUB -->
+<section class="section dark" id="study">
+
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div>
+                <p class="eyebrow">03 — STUDY HUB</p>
+                <h2>Notes. Practice. <span>Revise.</span></h2>
+            </div>
+
+            <p class="muted">
+                Select your education level, class or course and subject to explore study materials.
+            </p>
+
+        </div>
+
+        <div class="toolbar">
+
+            <label for="departmentSelect">
+                Education Level
+                <select id="departmentSelect">
+                    <option value="">Select Education Level</option>
+                    <option value="School">School</option>
+                    <option value="UG">Undergraduate (UG)</option>
+                    <option value="PG">Postgraduate (PG)</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+
+            <label for="courseSelect">
+                Class / Course
+                <select id="courseSelect">
+                    <option value="">Select Class / Course</option>
+                </select>
+            </label>
+
+            <label for="subjectSelect">
+                Subject
+                <select id="subjectSelect">
+                    <option value="">Select Subject</option>
+                </select>
+            </label>
+
+            <button class="button" id="loadStudy" type="button">
+                LOAD MATERIALS
+            </button>
+
+        </div>
+
+        <div id="studyPanel" class="panel">
+
+            <div class="empty">
+                <h3>Welcome to MS TECH Study Hub.</h3>
+
+                <p>
+                    Select your education level, class or course and subject.
+                    Study materials will be added soon.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="toolbar">
+
+            <button class="button outline" id="downloadStudy" type="button" disabled>
+                DOWNLOAD SELECTED PDF
+            </button>
+
+        </div>
+
+        <p class="tiny muted">
+            New study materials will be added regularly through MS TECH updates.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- QUIZ ARENA -->
+    <section class="section dark" id="arena">
+
+        <div class="wrap">
+
+            <div class="section-head">
+
+                <div>
+                    <p class="eyebrow">05 — TEST YOUR KNOWLEDGE</p>
+                    <h2>Quiz <span>Arena.</span></h2>
+                </div>
+
+                <p class="muted">
+                    10 categories with 10 questions each. Choose a category and difficulty.
+                </p>
+
+            </div>
+
+            <div class="toolbar">
+
+                <label for="quizCategory">
+                    Category
+
+                    <select id="quizCategory">
+                        <option value="all">All categories</option>
+                        <option>Sports</option>
+                        <option>Movies</option>
+                        <option>Music</option>
+                        <option>Science</option>
+                        <option>Technology</option>
+                        <option>AI</option>
+                        <option>Nature</option>
+                        <option>Space</option>
+                        <option>History</option>
+                        <option>General Knowledge</option>
+                    </select>
+
+                </label>
+
+                <label for="quizDifficulty">
+                    Difficulty
+
+                    <select id="quizDifficulty">
+                        <option value="all">All levels</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+
+                </label>
+
+                <button class="button" id="startQuiz" type="button">
+                    Start quiz
+                </button>
+
+            </div>
+
+            <div
+                id="quizArea"
+                class="activity empty"
+                aria-live="polite">
+
+                <h3>Choose a category and begin.</h3>
+
+                <p>
+                    Your score and explanations will appear as you answer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOUNDER -->
+    <section class="section wrap founder" id="founder">
+
+        <div class="founder-mark">
+            MS<span>•</span>
+            <small>FOUNDER / MS TECH</small>
+        </div>
+
+        <div>
+
+            <p class="eyebrow">THE PERSON BEHIND THE PROJECT</p>
+
+            <h2>Mohammed <span>Sufiyan.</span></h2>
+
+            <h3>Founder & Project Lead — MS TECH</h3>
+
+            <p class="muted">
+                MS TECH is built around a simple belief: access to useful knowledge
+                and the confidence to explore can help people create better futures.
+            </p>
+
+            <!-- FOUNDER SOCIAL MEDIA LINKS -->
+<div class="social founder-social">
+
+    <!-- LinkedIn -->
+    <a
+        href="https://www.linkedin.com/in/mohammed-sufiyan-b17856419"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn">
+
+        <img src="images/linkedin-logo.png" alt="LinkedIn">
+
+    </a>
+
+    <!-- X -->
+    <a
+        href="https://x.com/AZZUSAIF07"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X">
+
+        <img src="images/x-logo.png" alt="X">
+
+    </a>
+
+    <!-- Gmail -->
+    <a
+        href="mailto:shaiksaif142143@gmail.com"
+        aria-label="Email">
+
+        <img src="images/gmail-logo.png" alt="Gmail">
+
+    </a>
+
+</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+<section class="section dark" id="contact">
+
+    <div class="wrap contact">
+
+        <div>
+
+            <p class="eyebrow">CONNECT. LEARN. GROW.</p>
+
+            <h2>Have an <span>idea?</span></h2>
+
+            <p class="muted">
+                Connect with MS TECH for any questions, enquiries,
+                feedback, suggestions or collaborations.
+                We'd love to hear from you!
+            </p>
+
+        </div>
+
+        <form id="contactForm">
+
+            <label for="contactName">
+                Name
+
+                <input
+                    id="contactName"
+                    name="name"
+                    type="text"
+                    placeholder="e.g. Azzu Saif"
+                    required
+                    maxlength="80">
+            </label>
+
+            <label for="contactEmail">
+                Email
+
+                <input
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    placeholder="e.g. you@example.com"
+                    required
+                    maxlength="120">
+            </label>
+
+            <label class="full" for="contactSubject">
+                Subject
+
+                <input
+                    id="contactSubject"
+                    name="subject"
+                    type="text"
+                    placeholder="e.g. Project Enquiry"
+                    required
+                    maxlength="120">
+            </label>
+
+            <label class="full" for="contactMessage">
+                Message
+
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    placeholder="Write your questions, ideas or message here..."
+                    required
+                    rows="5"
+                    maxlength="2000"></textarea>
+
+            </label>
+
+            <p
+                id="formMessage"
+                class="muted full"
+                aria-live="polite"></p>
+
+            <button class="button full" type="submit">
+                Prepare Email ↗
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<script src="app.js"></script>
+
+</body>
+</html>

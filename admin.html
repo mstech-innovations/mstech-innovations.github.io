@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS TECH | Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d0b;
+    color: white;
+}
+
+header {
+    padding: 22px 35px;
+    background: #101914;
+    border-bottom: 1px solid #263c2c;
+}
+
+header h1 {
+    color: #a6ff4d;
+}
+
+header p {
+    color: #aaa;
+    margin-top: 6px;
+}
+
+.container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #aaa;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #121c16;
+    padding: 25px;
+    border: 1px solid #293b2e;
+    border-radius: 14px;
+}
+
+.card h3 {
+    color: #a6ff4d;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.5;
+}
+
+.section {
+    margin-top: 35px;
+    background: #121c16;
+    border: 1px solid #293b2e;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.section h2 {
+    color: #a6ff4d;
+    margin-bottom: 15px;
+}
+
+button,
+.manage-button {
+    display: inline-block;
+    background: #a6ff4d;
+    color: #080d0b;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover,
+.manage-button:hover {
+    background: #c2ff83;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #080d0b;
+    color: white;
+    border: 1px solid #405343;
+    border-radius: 7px;
+}
+
+label {
+    color: #ccc;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MS TECH</h1>
+    <p>Admin Control Center</p>
+</header>
+
+<main class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Admin!</h2>
+        <p>Manage your learning platform from one place.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌟 SST – Soft Skills Training</h3>
+<p>Manage communication, leadership, teamwork and soft skills challenges.</p>
+<a href="brain-gym.html" class="manage-button">Manage SST</a>
+        </div>
+
+        <div class="card">
+            <h3>💻 Coding Lab</h3>
+            <p>Manage coding lessons and practice exercises.</p>
+            <a href="coding-lab.html" class="manage-button">Manage</a>
+        </div>
+
+        <div class="card">
+            <h3>📚 Study Hub</h3>
+            <p>Organise subjects, notes and learning materials.</p>
+            <a href="study-hub.html" class="manage-button">Manage</a>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Career Builder</h3>
+            <p>Manage career paths, skills and roadmaps.</p>
+            <a href="career-builder.html" class="manage-button">Manage</a>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Quiz Arena</h3>
+            <p>Manage quiz categories and questions.</p>
+            <a href="quiz-arena.html" class="manage-button">Manage</a>
+        </div>
+
+        <div class="card">
+            <h3>💬 Feedback</h3>
+            <p>Plan how to collect visitor feedback.</p>
+            <button onclick="showMessage('Feedback')">Manage</button>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h2>Learning Material Manager</h2>
+        <p style="color:#aaa;">Add a learning material record (demo).</p>
+
+        <form id="materialForm">
+            <label>Material title</label>
+            <input id="title" type="text"
+                   placeholder="Example: Python Basics Notes" required>
+
+            <label>Course or class</label>
+            <select id="course">
+                <option>Class 6–12</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>B.Com</option>
+                <option>B.Sc</option>
+                <option>B.Tech</option>
+                <option>MCA</option>
+                <option>MBA</option>
+                <option>M.Sc</option>
+                <option>M.Tech</option>
+            </select>
+
+            <button type="submit">Add Material Record</button>
+        </form>
+
+        <div id="result" style="margin-top:15px;color:#a6ff4d;"></div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 MS TECH | Admin Dashboard
+</footer>
+
+<script>
+function showMessage(section) {
+    alert(section + " management page will be added later.");
+}
+
+document.getElementById("materialForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("title").value;
+    const course = document.getElementById("course").value;
+
+    document.getElementById("result").textContent =
+        "Demo record added: " + title + " — " + course;
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

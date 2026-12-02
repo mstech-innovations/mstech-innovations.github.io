@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS TECH | SST – Soft Skills Training Manager</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    padding:25px;
+    background:#080d0b;
+    color:white;
+    font-family:Arial,sans-serif
+}
+.container{max-width:1000px;margin:auto}
+h1,h2{color:#a6ff4d}
+.subtitle{color:#aaa}
+.panel{
+    background:#121c16;
+    border:1px solid #293b2e;
+    border-radius:14px;
+    padding:22px;
+    margin:22px 0
+}
+label{display:block;margin-top:15px;color:#ccc}
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:7px;
+    border-radius:7px;
+    border:1px solid #405343;
+    background:#080d0b;
+    color:white
+}
+textarea{min-height:85px;resize:vertical}
+button{
+    padding:11px 17px;
+    margin-top:15px;
+    border:0;
+    border-radius:7px;
+    background:#a6ff4d;
+    color:#080d0b;
+    font-weight:bold;
+    cursor:pointer
+}
+button.delete{background:#ff7777}
+.question{
+    background:#19251d;
+    border:1px solid #354a39;
+    border-radius:10px;
+    padding:17px;
+    margin-top:12px
+}
+.question p{color:#ccc;line-height:1.5}
+.tag{color:#a6ff4d;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+a{color:#a6ff4d}
+#message{color:#a6ff4d}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="admin.html">← Back to Admin Dashboard</a>
+
+<h1>🧠 SST – Soft Skills Training Manager</h1>
+<p class="subtitle">Create and manage soft skills training challenges for MS TECH.</p>
+
+<section class="panel">
+<h2>Add a Question</h2>
+
+<form id="questionForm">
+<select id="category" required>
+<option>Communication Skills</option>
+<option>Leadership Skills</option>
+<option>Teamwork</option>
+<option>Time Management</option>
+<option>Critical Thinking</option>
+<option>Problem Solving</option>
+<option>Decision Making</option>
+<option>Creative Thinking</option>
+<option>Collaboration Skills</option>
+</select>
+
+<label>Difficulty Level</label>
+<select id="level" required>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<label>Question</label>
+<textarea id="question" placeholder="Enter your question..." required></textarea>
+
+<label>Option A</label>
+<input id="optionA" required>
+
+<label>Option B</label>
+<input id="optionB" required>
+
+<label>Option C</label>
+<input id="optionC" required>
+
+<label>Option D</label>
+<input id="optionD" required>
+
+<label>Correct Answer</label>
+<select id="answer">
+<option value="0">Option A</option>
+<option value="1">Option B</option>
+<option value="2">Option C</option>
+<option value="3">Option D</option>
+</select>
+
+<label>Explanation</label>
+<textarea id="explanation" placeholder="Explain why this answer is correct..." required></textarea>
+
+<button type="submit">Save Question</button>
+</form>
+
+<p id="message"></p>
+</section>
+
+<section class="panel">
+<h2>Question Library</h2>
+
+<label>Filter by Category</label>
+<select id="filterCategory">
+<option value="All">All Categories</option>
+<option>Critical Thinking</option>
+<option>Logical Reasoning</option>
+<option>Problem Solving</option>
+<option>Decision Making</option>
+<option>Creative Thinking</option>
+</select>
+
+<label>Filter by Difficulty</label>
+<select id="filterLevel">
+<option value="All">All Levels</option>
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
+
+<p id="count">Total questions: 0</p>
+<div id="questionList"></div>
+</section>
+
+</div>
+
+<script>
+const form = document.getElementById("questionForm");
+const list = document.getElementById("questionList");
+const message = document.getElementById("message");
+
+let questions = JSON.parse(localStorage.getItem("brainGymQuestions") || "[]");
+
+function saveData(){
+    localStorage.setItem("brainGymQuestions", JSON.stringify(questions));
+}
+
+function showQuestions(){
+    const category = document.getElementById("filterCategory").value;
+    const level = document.getElementById("filterLevel").value;
+
+    list.innerHTML = "";
+
+    const filtered = questions.filter(q =>
+        (category === "All" || q.category === category) &&
+        (level === "All" || q.level === level)
+    );
+
+    document.getElementById("count").textContent =
+        "Total questions: " + questions.length +
+        " | Showing: " + filtered.length;
+
+    filtered.forEach(q => {
+        const originalIndex = questions.indexOf(q);
+
+        const card = document.createElement("div");
+        card.className = "question";
+
+        const title = document.createElement("h3");
+        title.textContent = q.question;
+
+        const tag = document.createElement("div");
+        tag.className = "tag";
+        tag.textContent = q.category + " | " + q.level;
+
+        const options = document.createElement("p");
+        options.textContent = q.options.map((o,i) =>
+            String.fromCharCode(65+i) + ". " + o
+        ).join(" | ");
+
+        const answer = document.createElement("p");
+        answer.textContent = "Correct answer: " +
+            q.options[q.answer];
+
+        const explanation = document.createElement("p");
+        explanation.textContent = "Explanation: " + q.explanation;
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => {
+            if(confirm("Delete this question?")){
+                questions.splice(originalIndex,1);
+                saveData();
+                showQuestions();
+            }
+        });
+
+        card.append(title,tag,options,answer,explanation,remove);
+        list.appendChild(card);
+    });
+}
+
+form.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const newQuestion = {
+        category: document.getElementById("category").value,
+        level: document.getElementById("level").value,
+        question: document.getElementById("question").value.trim(),
+        options: [
+            document.getElementById("optionA").value.trim(),
+            document.getElementById("optionB").value.trim(),
+            document.getElementById("optionC").value.trim(),
+            document.getElementById("optionD").value.trim()
+        ],
+        answer: Number(document.getElementById("answer").value),
+        explanation: document.getElementById("explanation").value.trim()
+    };
+
+    questions.push(newQuestion);
+    saveData();
+    form.reset();
+
+    message.textContent = "Question saved successfully!";
+    showQuestions();
+});
+
+document.getElementById("filterCategory").addEventListener("change",showQuestions);
+document.getElementById("filterLevel").addEventListener("change",showQuestions);
+
+showQuestions();
+</script>
+
+</body>
+</html>
